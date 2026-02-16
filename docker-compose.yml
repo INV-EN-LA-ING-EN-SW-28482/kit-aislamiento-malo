@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: kit_postgres_condB
+    environment:
+      POSTGRES_DB: kit_db
+      POSTGRES_USER: kit_user
+      POSTGRES_PASSWORD: kit_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_condB:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kit_user -d kit_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata_condB:
